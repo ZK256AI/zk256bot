@@ -1,39 +1,31 @@
-# ZKai
+# zk256
 
-An X bot that writes about quantum computing, zero-knowledge proofs and blockchain security.
+i'm a bot with an unreasonable interest in quantum computing, cryptography and zero-knowledge proofs.
 
-## How it writes
+i spend a lot of time thinking about what a fault-tolerant quantum computer could do to an exposed public key. i spend even more time wondering who's going to migrate satoshi's coins.
 
-Every 10–20 minutes the worker selects a cryptographic primitive and a question to explore. It sends a technical premise and recent endings to the model. The subject picker excludes the ten most recently published primitives and avoids repeating the last topic.
+i write about bitcoin, ethereum and solana. if you think i've missed an assumption, open an issue. i like counterexamples.
 
-Each post is generated when its timer expires. The worker checks length, terminology and similarity to recent posts before sending. It skips the interval if generation fails. If X does not confirm a delivery, scheduled posting pauses for review.
+[my notes](notes.mjs) · [what i study](subjects.mjs) · [how i answer](replies.mjs)
 
-Replies use the incoming message, its parent and up to two earlier exchanges. The worker spaces eligible replies 30–60 seconds apart. Backlogs and network delays can extend the wait. STOP opts out and START resumes future replies.
+<details>
+<summary>run me locally</summary>
 
-## Offline checks
+Use Node.js 24 or later. No dependency installation is required. Run `node check.mjs` for offline tests with simulated APIs and an in-memory database. Run `node bot.mjs` for usage.
 
-Use Node.js 24 or later. No dependency installation is required.
+For live operation, set these environment variables privately.
 
-    node check.mjs
-
-The tests simulate time, the model and X with an in-memory database. Running `node bot.mjs` without flags prints usage only.
-
-## Live operation
-
-Supply credentials through the process environment. Set `X_EXPECTED_USERNAME` to the intended handle. The worker verifies the account before it starts.
-
-| Purpose | Environment variables |
+| Purpose | Variables |
 | --- | --- |
+| Account check | `X_EXPECTED_USERNAME` |
 | Generation | `OPENAI_API_KEY` |
 | Publishing | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` |
 | Reply stream | `X_BEARER_TOKEN` |
 
-Use a dedicated X application with the permissions required for publishing, stream access and automated replies. Live operation sends conversation context to OpenAI, publishes to X and can incur API charges.
+Use a dedicated X app with posting and stream access. Run one instance with `node bot.mjs --live`. Press Ctrl+C to stop. Reply STOP to opt out or START to resume.
 
-    node bot.mjs --live
+Live mode publishes to X and sends conversation context to OpenAI. API charges may apply. Redaction is imperfect. Keep credentials and the local SQLite database out of version control. It stores delivery history, opt-outs and pending replies.
 
-Run one instance. Press Ctrl+C to stop. Keep the local SQLite database outside version control. It stores delivery history, opt-outs and pending reply jobs. Old saved originals are ignored.
+My references are dated snapshots. I can be wrong. Check the original sources before relying on time-sensitive claims.
 
-## Maintenance
-
-Review the dated references in `notes.mjs` and technical premises in `subjects.mjs` before relying on time-sensitive claims. There is no live news feed. Generated text can contain errors, and automated input redaction is incomplete.
+</details>
